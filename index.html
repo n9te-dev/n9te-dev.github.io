@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N9TE · N9 Studio — Mobile App Developer &amp; Portfolio</title>
+  <meta name="description" content="Personal developer portfolio and studio hub for N9TE (N9 Studio). Building fast, offline-first, privacy-focused cross-platform mobile apps with Flutter &amp; Firebase." />
+  <link rel="icon" type="image/webp" href="assets/n9te_avatar.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #050D0C;
+      --bg-1: #0B1F1D;
+      --card: rgba(11, 29, 26, 0.92);
+      --border: rgba(92, 242, 208, 0.16);
+      --teal: #19C3A6;
+      --mint: #5CF2D0;
+      --text: #F4FFFC;
+      --muted: #8FB5AE;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(25, 195, 166, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Bilingual visibility */
+    html[lang="en"] [data-lang="ar"] { display: none !important; }
+    html[lang="ar"] [data-lang="en"] { display: none !important; }
+
+    /* Bidirectional Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      will-change: transform, opacity;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
+    }
+
+    /* Floating Glass Navbar (backdrop-filter ONLY on nav-shell & mobile-drawer) */
+    header {
+      position: sticky; top: 14px; z-index: 40;
+      padding: 0 16px;
+      background: transparent;
+      border: none;
+    }
+    .nav-shell {
+      max-width: 1080px; margin: 0 auto;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      background: rgba(7, 20, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(92, 242, 208, 0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    html[dir="rtl"] .nav-shell { padding: 8px 14px 8px 10px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.06rem; letter-spacing: -0.02em;
+      color: var(--text); text-decoration: none; flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(92, 242, 208, 0.35);
+      box-shadow: 0 0 14px rgba(25, 195, 166, 0.28);
+    }
+    .brand-tag {
+      font-size: 0.72rem; font-weight: 700; color: var(--mint);
+      background: rgba(25, 195, 166, 0.14);
+      border: 1px solid rgba(92, 242, 208, 0.26);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .nav-center {
+      display: flex; align-items: center; gap: 2px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 999px; padding: 4px;
+    }
+    .nav-center a {
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; color: var(--muted);
+      transition: background 0.2s, color 0.2s; white-space: nowrap;
+    }
+    .nav-center a:hover { background: rgba(25, 195, 166, 0.14); color: var(--text); text-decoration: none; }
+    .nav-center a.active { background: rgba(25, 195, 166, 0.20); color: var(--mint); }
+    .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(92, 242, 208, 0.24);
+      color: var(--mint); padding: 8px 13px; border-radius: 999px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+    .lang-btn:hover { background: rgba(25, 195, 166, 0.16); border-color: rgba(92, 242, 208, 0.48); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, var(--teal), #129E86);
+      color: #041311; padding: 8px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 0.85rem; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(25, 195, 166, 0.28);
+      transition: filter 0.2s, transform 0.15s; white-space: nowrap;
+    }
+    .nav-cta:hover { filter: brightness(1.08); text-decoration: none; transform: translateY(-1px); }
+    .menu-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(92, 242, 208, 0.24);
+      color: var(--text); cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; max-width: 1080px; margin: 10px auto 0;
+      padding: 12px; border-radius: 20px;
+      background: rgba(7, 20, 18, 0.94);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(92, 242, 208, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 11px 14px; border-radius: 12px;
+      color: var(--text); font-weight: 600; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mobile-drawer a:hover { background: rgba(25, 195, 166, 0.14); text-decoration: none; }
+    .mobile-drawer .drawer-cta {
+      margin-top: 6px; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, var(--teal), #129E86);
+      color: #041311; font-weight: 800;
+    }
+    @media (max-width: 880px) {
+      .nav-center { display: none; }
+      .nav-cta { display: none; }
+      .menu-btn { display: inline-flex; }
+      header { top: 10px; padding: 0 12px; }
+    }
+    @media (max-width: 460px) {
+      .brand-tag { display: none; }
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      padding: 68px 0 84px;
+      overflow: hidden;
+      contain: layout style;
+    }
+    .horizon-arc {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 150%; max-width: 1800px; height: 220px; pointer-events: none;
+    }
+    .horizon-arc.bottom {
+      bottom: -155px;
+      border-radius: 50% 50% 0 0;
+      border-top: 1.5px solid rgba(92, 242, 208, 0.36);
+      background: radial-gradient(ellipse at 50% 0%, rgba(25, 195, 166, 0.20), transparent 68%);
+      box-shadow: 0 -10px 32px rgba(25, 195, 166, 0.12);
+    }
+    .horizon-arc.top {
+      top: -155px;
+      border-radius: 0 0 50% 50%;
+      border-bottom: 1.5px solid rgba(92, 242, 208, 0.34);
+      background: radial-gradient(ellipse at 50% 100%, rgba(25, 195, 166, 0.16), transparent 68%);
+      box-shadow: 0 10px 32px rgba(25, 195, 166, 0.10);
+    }
+    .hero-center {
+      position: relative; z-index: 2;
+      max-width: 780px; margin: 0 auto;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .avatar-ring {
+      width: 116px; height: 116px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--mint), var(--teal), rgba(92, 242, 208, 0.25));
+      box-shadow: 0 0 34px rgba(25, 195, 166, 0.32), 0 14px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      border-radius: 50%; display: block; object-fit: cover;
+      background: var(--bg-0);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: rgba(25, 195, 166, 0.12); border: 1px solid rgba(92, 242, 208, 0.28); color: var(--mint);
+      margin-bottom: 18px;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      line-height: 1.18; font-weight: 800;
+      margin-bottom: 16px;
+    }
+    h1 span {
+      background: linear-gradient(120deg, var(--teal), var(--mint));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subtitle {
+      color: var(--muted); font-size: 1.07rem;
+      margin-bottom: 30px; max-width: 620px;
+    }
+    .cta-row {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #129E86);
+      color: #041311; font-weight: 800; padding: 13px 24px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(25, 195, 166, 0.24);
+      transition: transform 0.16s, filter 0.2s;
+      font-size: 0.94rem;
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.07); transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1px solid rgba(92, 242, 208, 0.26); background: rgba(11, 31, 29, 0.85); color: var(--text);
+      padding: 13px 22px; border-radius: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 0.2s, background 0.2s, transform 0.16s;
+      font-size: 0.94rem;
+    }
+    .btn-secondary:hover { text-decoration: none; border-color: rgba(92, 242, 208, 0.52); background: rgba(25, 195, 166, 0.12); transform: translateY(-2px); }
+    @media (max-width: 720px) {
+      .hero-wrap { padding: 44px 0 64px; }
+      .avatar-ring { width: 100px; height: 100px; }
+    }
+
+    /* Sections Shared */
+    section { padding: 66px 0; position: relative; contain: layout style; scroll-margin-top: 96px; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 800; margin-bottom: 10px; line-height: 1.24; }
+    .sec-sub { color: var(--muted); font-size: 1rem; }
+
+    /* Capabilities Grid (zero backdrop-filter lag) */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .feat-card:hover { border-color: rgba(92, 242, 208, 0.38); transform: translateY(-3px); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(25, 195, 166, 0.14); border: 1px solid rgba(92, 242, 208, 0.26);
+      color: var(--mint); margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text); font-weight: 700; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Skills Chips */
+    .skills-panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px 26px;
+      text-align: center;
+    }
+    .stack-pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-top: 22px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; color: var(--text);
+      background: rgba(25, 195, 166, 0.10);
+      border: 1px solid rgba(92, 242, 208, 0.24);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .pill:hover {
+      border-color: rgba(92, 242, 208, 0.5);
+      background: rgba(25, 195, 166, 0.18);
+      transform: translateY(-1px);
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    .project-card {
+      background: var(--card); border: 1px solid rgba(92, 242, 208, 0.22);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .project-card:hover { border-color: rgba(92, 242, 208, 0.44); transform: translateY(-3px); }
+    .project-thumb {
+      width: 100%; aspect-ratio: 16 / 8;
+      background: #061311; overflow: hidden;
+      border-bottom: 1px solid rgba(92, 242, 208, 0.14);
+    }
+    .project-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .project-body {
+      padding: 24px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .status-pill {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700;
+      background: rgba(25, 195, 166, 0.14);
+      border: 1px solid rgba(92, 242, 208, 0.28);
+      color: var(--mint); margin-bottom: 12px;
+    }
+    .project-body h3 { font-size: 1.32rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .project-body p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .mini-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .mini-tag {
+      font-size: 0.76rem; font-weight: 600; color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(92, 242, 208, 0.14);
+      padding: 4px 10px; border-radius: 8px;
+    }
+    .project-actions {
+      margin-top: auto;
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .project-actions .btn-primary,
+    .project-actions .btn-secondary {
+      padding: 11px 18px; font-size: 0.88rem; border-radius: 12px;
+    }
+
+    /* Roadmap Card */
+    .roadmap-card {
+      background: rgba(9, 25, 22, 0.65);
+      border: 1.5px dashed rgba(92, 242, 208, 0.28);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      gap: 14px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .roadmap-card:hover {
+      border-color: rgba(92, 242, 208, 0.48);
+      background: rgba(11, 29, 26, 0.82);
+    }
+    .roadmap-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(25, 195, 166, 0.12);
+      border: 1px solid rgba(92, 242, 208, 0.26);
+      color: var(--mint);
+    }
+    .roadmap-card h3 { font-size: 1.24rem; font-weight: 800; color: var(--text); }
+    .roadmap-card p { color: var(--muted); font-size: 0.94rem; max-width: 380px; }
+
+    /* Contact Finale */
+    .contact-wrap {
+      position: relative;
+      padding: 82px 0 74px;
+      overflow: hidden;
+      contain: layout style;
+    }
+    .contact-box {
+      position: relative; z-index: 2;
+      max-width: 680px; margin: 0 auto;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid rgba(92, 242, 208, 0.22);
+      border-radius: 26px;
+      padding: 40px 28px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+    .contact-box .sec-sub { margin-bottom: 26px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(92, 242, 208, 0.12);
+      padding: 28px 0 36px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-weight: 600; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--mint); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-shell">
+      <a href="#" class="brand" aria-label="N9TE · N9 Studio Home">
+        <img src="assets/n9te_avatar.webp" alt="N9 Studio Logo" width="36" height="36" decoding="async" />
+        <span>N9TE</span>
+        <span class="brand-tag">N9 Studio</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <a href="#about" data-section="about"><span data-lang="en">About</span><span data-lang="ar">عنّي</span></a>
+        <a href="#skills" data-section="skills"><span data-lang="en">Skills</span><span data-lang="ar">المهارات</span></a>
+        <a href="#projects" data-section="projects"><span data-lang="en">Projects</span><span data-lang="ar">المشاريع</span></a>
+        <a href="#contact" data-section="contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="toggleLang" class="lang-btn" type="button" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">العربية</span>
+        </button>
+
+        <a class="nav-cta" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#about"><span data-lang="en">About</span><span data-lang="ar">عنّي</span></a>
+      <a href="#skills"><span data-lang="en">Skills</span><span data-lang="ar">المهارات</span></a>
+      <a href="#projects"><span data-lang="en">Projects</span><span data-lang="ar">المشاريع</span></a>
+      <a href="#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل</span></a>
+      <a class="drawer-cta" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer">
+        <span>GitHub · @n9te-dev</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-wrap">
+      <div class="horizon-arc bottom" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-center reveal is-in" data-reveal>
+          <div class="avatar-ring">
+            <img src="assets/n9te_avatar.webp" alt="N9TE · N9 Studio Avatar" width="116" height="116" decoding="async" />
+          </div>
+
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-lang="en">N9 Studio &middot; Egypt</span>
+            <span data-lang="ar">N9 Studio &middot; مصر</span>
+          </div>
+
+          <h1 data-lang="en">Hi, I'm <span>N9TE</span> — Building Fast, Privacy-First Apps</h1>
+          <h1 data-lang="ar">أهلاً، أنا <span>N9TE</span> — أبني تطبيقات ذكية وسريعة</h1>
+
+          <p class="subtitle" data-lang="en">
+            Mobile &amp; Cross-Platform App Developer and Founder of <strong>N9 Studio</strong>. Focused on clean Flutter architecture, offline-first SQLite databases, secure Firebase sync, and effortless bilingual UX.
+          </p>
+          <p class="subtitle" data-lang="ar">
+            مطور تطبيقات موبايل ومتعددة المنصات ومؤسس <strong>N9 Studio</strong>. أركز على بناء تطبيقات سريعة بـ Flutter تعمل أوفلاين أولاً مع مزامنة سحابية آمنة وتجربة مستخدم نظيفة بالعربية والإنجليزية.
+          </p>
+
+          <div class="cta-row">
+            <a href="#projects" class="btn-primary">
+              <span data-lang="en">Explore Projects</span>
+              <span data-lang="ar">استكشف المشاريع</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <span data-lang="en">Get in Touch</span>
+              <span data-lang="ar">تواصل معي</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="sec-head reveal" data-reveal>
+          <h2 class="sec-title" data-lang="en">What I Build</h2>
+          <h2 class="sec-title" data-lang="ar">تخصصي في بناء المنتجات</h2>
+          <p class="sec-sub" data-lang="en">
+            Engineering reliable mobile products from clean local storage to cloud sync and store-ready polish.
+          </p>
+          <p class="sec-sub" data-lang="ar">
+            بناء تطبيقات موبايل موثوقة بداية من قواعد البيانات المحلية وحتى المزامنة السحابية وتجربة المتاجر الرسمية.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card feat-card reveal" data-reveal style="--delay: 0.04s">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3 data-lang="en">Cross-Platform Mobile</h3>
+            <h3 data-lang="ar">تطبيقات Android &amp; iOS</h3>
+            <p data-lang="en">
+              Production Flutter &amp; Dart apps built with modular Feature-First architecture, Riverpod state management, GoRouter navigation, and responsive Material 3 interfaces.
+            </p>
+            <p data-lang="ar">
+              تطبيقات Flutter و Dart احترافية بمعمارية Feature-First نظيفة، وإدارة حالة عبر Riverpod، وتنقل سلس مع تصميم Material 3 متجاوب.
+            </p>
+          </article>
+
+          <article class="card feat-card reveal" data-reveal style="--delay: 0.10s">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 data-lang="en">Offline-First &amp; Cloud Sync</h3>
+            <h3 data-lang="ar">أوفلاين أولاً ومزامنة آمنة</h3>
+            <p data-lang="en">
+              Instant local responsiveness with Drift (SQLite) paired with bidirectional Cloud Firestore sync, Firebase Auth, and strict owner-isolated security rules.
+            </p>
+            <p data-lang="ar">
+              استجابة فورية بدون إنترنت باستخدام Drift (SQLite) مع مزامنة سحابية ثنائية الاتجاه عبر Cloud Firestore وقواعد أمان صارمة لحماية بيانات كل مستخدم.
+            </p>
+          </article>
+
+          <article class="card feat-card reveal" data-reveal style="--delay: 0.16s">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-lang="en">Global UX &amp; Engineering Rigor</h3>
+            <h3 data-lang="ar">دقة هندسية وتجربة عالمية</h3>
+            <p data-lang="en">
+              Full RTL/LTR multi-language localization, exact integer-unit financial arithmetic, biometric protection, and automated test suites before every release.
+            </p>
+            <p data-lang="ar">
+              دعم كامل للغات والاتجاهين RTL/LTR، وحسابات مالية دقيقة بدون أخطاء تقريب، وقفل بيومتري، واختبارات آلية شاملة قبل كل إصدار.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="skills-panel reveal" data-reveal>
+          <h2 class="sec-title" data-lang="en">Core Tech Stack</h2>
+          <h2 class="sec-title" data-lang="ar">التقنيات والأدوات الأساسية</h2>
+          <p class="sec-sub" data-lang="en">
+            The technologies powering N9 Studio applications and web showcases.
+          </p>
+          <p class="sec-sub" data-lang="ar">
+            الأدوات والتقنيات اللي بعتمد عليها في بناء تطبيقات ومشاريع N9 Studio.
+          </p>
+
+          <div class="stack-pills">
+            <span class="pill"><span class="pill-dot"></span>Flutter</span>
+            <span class="pill"><span class="pill-dot"></span>Dart</span>
+            <span class="pill"><span class="pill-dot"></span>Riverpod</span>
+            <span class="pill"><span class="pill-dot"></span>GoRouter</span>
+            <span class="pill"><span class="pill-dot"></span>Drift (SQLite)</span>
+            <span class="pill"><span class="pill-dot"></span>Firebase Auth</span>
+            <span class="pill"><span class="pill-dot"></span>Cloud Firestore</span>
+            <span class="pill"><span class="pill-dot"></span>Security Rules</span>
+            <span class="pill"><span class="pill-dot"></span>Material 3</span>
+            <span class="pill"><span class="pill-dot"></span>RTL / LTR Localization</span>
+            <span class="pill"><span class="pill-dot"></span>Automated Testing</span>
+            <span class="pill"><span class="pill-dot"></span>Git &amp; GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head reveal" data-reveal>
+          <h2 class="sec-title" data-lang="en">Featured Projects</h2>
+          <h2 class="sec-title" data-lang="ar">أبرز المشاريع</h2>
+          <p class="sec-sub" data-lang="en">
+            Products crafted under N9 Studio — starting with Budget Buddy and expanding with upcoming releases.
+          </p>
+          <p class="sec-sub" data-lang="ar">
+            المنتجات اللي تم تطويرها تحت مظلة N9 Studio — البداية مع Budget Buddy والمزيد قادم قريباً.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-reveal style="--delay: 0.04s">
+            <div class="project-thumb">
+              <img src="assets/budget_buddy_card.webp" alt="Budget Buddy App Showcase" width="1024" height="500" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+              <span class="status-pill">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-lang="en">v1.0.0 Beta &middot; Android &amp; iOS</span>
+                <span data-lang="ar">نسخة Beta v1.0.0 &middot; Android &amp; iOS</span>
+              </span>
+              <h3>Budget Buddy</h3>
+              <p data-lang="en">
+                Offline-first smart daily budget &amp; personal finance app turning monthly income, bills, subscriptions, installments, and savings goals into a clear daily safe-to-spend limit — across 155 ISO currencies and 8 languages.
+              </p>
+              <p data-lang="ar">
+                تطبيق ذكي لإدارة الميزانية والمصاريف اليومية يعمل أوفلاين أولاً، بيحوّل راتبك وفواتيرك واشتراكاتك وأهداف الادخار إلى حد يومي آمن وواضح — مع دعم 155 عملة و8 لغات ومزامنة سحابية آمنة.
+              </p>
+              <div class="mini-tags">
+                <span class="mini-tag">Flutter</span>
+                <span class="mini-tag">Drift / SQLite</span>
+                <span class="mini-tag">Firebase Sync</span>
+                <span class="mini-tag">Riverpod</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn-primary" href="https://n9te-dev.github.io/budget-buddy-app/">
+                  <span data-lang="en">Open App Showcase</span>
+                  <span data-lang="ar">صفحة التطبيق</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                <a class="btn-secondary" href="https://github.com/n9te-dev/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk">
+                  <span data-lang="en">Download Beta APK</span>
+                  <span data-lang="ar">تحميل Beta APK</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-card reveal" data-reveal style="--delay: 0.12s">
+            <div class="roadmap-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="status-pill" style="align-self: center; margin-bottom: 2px;">
+              <span data-lang="en">In Development</span>
+              <span data-lang="ar">قيد التطوير</span>
+            </span>
+            <h3 data-lang="en">More Projects Coming Soon</h3>
+            <h3 data-lang="ar">مشاريع جديدة قادمة قريباً</h3>
+            <p data-lang="en">
+              N9 Studio is actively crafting new privacy-first mobile utilities and productivity tools. Follow my GitHub profile for upcoming releases and open showcases.
+            </p>
+            <p data-lang="ar">
+              شغال حالياً في N9 Studio على تطوير أدوات وتطبيقات جديدة تركز على السرعة والخصوصية. تابع حسابي على GitHub عشان تشوف الإصدارات القادمة أول بأول.
+            </p>
+            <a class="btn-secondary" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer" style="margin-top: 6px;">
+              <span data-lang="en">Follow on GitHub</span>
+              <span data-lang="ar">تابعني على GitHub</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-wrap">
+      <div class="horizon-arc top" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-box reveal" data-reveal>
+          <h2 class="sec-title" data-lang="en">Let's Build Something Useful</h2>
+          <h2 class="sec-title" data-lang="ar">خلينا نبني حاجة مفيدة</h2>
+          <p class="sec-sub" data-lang="en">
+            Have feedback on an N9 Studio app, a collaboration idea, or a technical inquiry? Reach out anytime.
+          </p>
+          <p class="sec-sub" data-lang="ar">
+            عندك اقتراح على أحد تطبيقات N9 Studio، أو فكرة تعاون، أو استفسار تقني؟ يسعدني التواصل معك في أي وقت.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="mailto:support@n9studio.app">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>support@n9studio.app</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer">
+              <span>github.com/n9te-dev</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 N9TE &middot; N9 Studio. <span data-lang="en">All Rights Reserved.</span><span data-lang="ar">جميع الحقوق محفوظة.</span></div>
+      <div class="footer-links">
+        <a href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://n9te-dev.github.io/budget-buddy-app/">Budget Buddy</a>
+        <a href="mailto:support@n9studio.app">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var TITLES = {
+        en: 'N9TE \u00b7 N9 Studio \u2014 Mobile App Developer & Portfolio',
+        ar: 'N9TE \u00b7 N9 Studio \u2014 \u0645\u0637\u0648\u0631 \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0645\u0639\u0631\u0636 \u0623\u0639\u0645\u0627\u0644'
+      };
+
+      var langBtn = document.getElementById('toggleLang');
+      var langLabel = document.getElementById('langLabel');
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setLang(lang) {
+        var next = lang === 'ar' ? 'ar' : 'en';
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+        document.title = TITLES[next];
+        if (langLabel) langLabel.textContent = next === 'ar' ? 'English' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+        try { localStorage.setItem('n9te_portfolio_lang', next); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('n9te_portfolio_lang'); } catch (e) {}
+      if (saved === 'ar' || saved === 'en') setLang(saved);
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+        });
+      }
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = mobileDrawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (lnk) {
+          lnk.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* Bidirectional Scroll Reveal */
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if ('IntersectionObserver' in window) {
+        var revObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle('is-in', entry.isIntersecting);
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        reveals.forEach(function (el) { revObs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* Deterministic rAF Scroll-Spy */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-center a[data-section]'));
+      var secEls = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-section')); }).filter(Boolean);
+      var spyRaf = false;
+
+      function updateActiveNav() {
+        spyRaf = false;
+        if (!secEls.length) return;
+        var sy = window.scrollY || window.pageYOffset || 0;
+        var wh = window.innerHeight || 800;
+        var docH = document.documentElement.scrollHeight || 0;
+        var activeId = '';
+
+        if (sy < 120) {
+          activeId = '';
+        } else if (sy + wh >= docH - 24) {
+          activeId = secEls[secEls.length - 1].id;
+        } else {
+          var marker = sy + Math.min(180, wh * 0.28);
+          for (var i = 0; i < secEls.length; i++) {
+            var topY = secEls[i].getBoundingClientRect().top + sy;
+            if (topY <= marker) activeId = secEls[i].id;
+          }
+        }
+
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', activeId !== '' && a.getAttribute('data-section') === activeId);
+        });
+      }
+
+      function scheduleNavUpdate() {
+        if (!spyRaf) {
+          spyRaf = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+      window.addEventListener('resize', scheduleNavUpdate, { passive: true });
+      window.addEventListener('hashchange', scheduleNavUpdate);
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>
