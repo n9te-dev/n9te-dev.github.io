@@ -4,45 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>N9TE · N9 Studio — Mobile App Developer &amp; Portfolio</title>
-  <meta name="description" content="Personal developer portfolio and studio hub for N9TE (N9 Studio). Building fast, offline-first, privacy-focused cross-platform mobile apps with Flutter &amp; Firebase." />
+  <meta name="description" content="Independent mobile &amp; cross-platform software studio by N9TE. Crafting fast, offline-first, privacy-focused apps under N9 Studio." />
   <link rel="icon" type="image/webp" href="assets/n9te_avatar.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #050D0C;
-      --bg-1: #0B1F1D;
-      --card: rgba(11, 29, 26, 0.92);
-      --border: rgba(92, 242, 208, 0.16);
-      --teal: #19C3A6;
-      --mint: #5CF2D0;
-      --text: #F4FFFC;
-      --muted: #8FB5AE;
+      --bg-0: #09090B;
+      --bg-1: #0F0F14;
+      --surface: #121218;
+      --surface-2: #181820;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #818CF8;
+      --accent-deep: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --app-emerald: #19C3A6;
       --radius: 22px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(25, 195, 166, 0.16), transparent 60%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -8%, rgba(99, 102, 241, 0.17), transparent 62%),
+        radial-gradient(circle at 18% 82%, rgba(129, 140, 248, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-0) 100%);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
+    /* Subtle Architectural Dot Grid Top Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.12) 55%, transparent 90%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.12) 55%, transparent 90%);
+    }
     html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
-    a { color: var(--mint); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     img { -webkit-user-drag: none; user-drag: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
     /* Bilingual visibility */
     html[lang="en"] [data-lang="ar"] { display: none !important; }
@@ -61,7 +80,7 @@
       .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
     }
 
-    /* Floating Glass Navbar (backdrop-filter ONLY on nav-shell & mobile-drawer) */
+    /* Floating Obsidian Glass Navbar (backdrop-filter ONLY on nav-shell & mobile-drawer) */
     header {
       position: sticky; top: 14px; z-index: 40;
       padding: 0 16px;
@@ -70,37 +89,37 @@
     }
     .nav-shell {
       max-width: 1080px; margin: 0 auto;
-      padding: 8px 10px 8px 14px;
+      padding: 8px 10px 8px 12px;
       border-radius: 999px;
-      background: rgba(7, 20, 18, 0.84);
+      background: rgba(12, 12, 16, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(92, 242, 208, 0.22);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    html[dir="rtl"] .nav-shell { padding: 8px 14px 8px 10px; }
+    html[dir="rtl"] .nav-shell { padding: 8px 12px 8px 10px; }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.06rem; letter-spacing: -0.02em;
+      font-weight: 800; font-size: 1.04rem; letter-spacing: -0.02em;
       color: var(--text); text-decoration: none; flex-shrink: 0;
     }
     .brand:hover { text-decoration: none; }
     .brand img {
       width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
-      border: 1px solid rgba(92, 242, 208, 0.35);
-      box-shadow: 0 0 14px rgba(25, 195, 166, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 2px 12px rgba(99, 102, 241, 0.22);
     }
     .brand-tag {
-      font-size: 0.72rem; font-weight: 700; color: var(--mint);
-      background: rgba(25, 195, 166, 0.14);
-      border: 1px solid rgba(92, 242, 208, 0.26);
-      padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; color: #D4D4D8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 9px; border-radius: 999px;
     }
     .nav-center {
       display: flex; align-items: center; gap: 2px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 999px; padding: 4px;
     }
     .nav-center a {
@@ -108,42 +127,42 @@
       font-size: 0.86rem; font-weight: 600; color: var(--muted);
       transition: background 0.2s, color 0.2s; white-space: nowrap;
     }
-    .nav-center a:hover { background: rgba(25, 195, 166, 0.14); color: var(--text); text-decoration: none; }
-    .nav-center a.active { background: rgba(25, 195, 166, 0.20); color: var(--mint); }
+    .nav-center a:hover { background: rgba(255, 255, 255, 0.07); color: var(--text); text-decoration: none; }
+    .nav-center a.active { background: var(--accent-soft); color: #C7D2FE; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lang-btn {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(92, 242, 208, 0.24);
-      color: var(--mint); padding: 8px 13px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text); padding: 8px 13px; border-radius: 999px;
       font-weight: 700; font-size: 0.84rem; cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
       font-family: inherit;
     }
-    .lang-btn:hover { background: rgba(25, 195, 166, 0.16); border-color: rgba(92, 242, 208, 0.48); }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.30); }
     .nav-cta {
       display: inline-flex; align-items: center; gap: 7px;
-      background: linear-gradient(135deg, var(--teal), #129E86);
-      color: #041311; padding: 8px 16px; border-radius: 999px;
+      background: #FAFAFA;
+      color: #09090B; padding: 8px 16px; border-radius: 999px;
       font-weight: 800; font-size: 0.85rem; text-decoration: none;
-      box-shadow: 0 4px 16px rgba(25, 195, 166, 0.28);
-      transition: filter 0.2s, transform 0.15s; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.10);
+      transition: background 0.2s, transform 0.15s; white-space: nowrap;
     }
-    .nav-cta:hover { filter: brightness(1.08); text-decoration: none; transform: translateY(-1px); }
+    .nav-cta:hover { background: #E4E4E7; text-decoration: none; transform: translateY(-1px); }
     .menu-btn {
       display: none; align-items: center; justify-content: center;
       width: 38px; height: 38px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(92, 242, 208, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text); cursor: pointer;
     }
     .mobile-drawer {
       display: none; max-width: 1080px; margin: 10px auto 0;
       padding: 12px; border-radius: 20px;
-      background: rgba(7, 20, 18, 0.94);
+      background: rgba(12, 12, 16, 0.95);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(92, 242, 208, 0.22);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       flex-direction: column; gap: 4px;
     }
     .mobile-drawer.open { display: flex; }
@@ -152,11 +171,11 @@
       color: var(--text); font-weight: 600; font-size: 0.95rem;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .mobile-drawer a:hover { background: rgba(25, 195, 166, 0.14); text-decoration: none; }
+    .mobile-drawer a:hover { background: rgba(255, 255, 255, 0.07); text-decoration: none; }
     .mobile-drawer .drawer-cta {
       margin-top: 6px; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, var(--teal), #129E86);
-      color: #041311; font-weight: 800;
+      background: #FAFAFA;
+      color: #09090B; font-weight: 800;
     }
     @media (max-width: 880px) {
       .nav-center { display: none; }
@@ -168,144 +187,173 @@
       .brand-tag { display: none; }
     }
 
-    /* Hero */
+    /* Editorial Studio Hero */
     .hero-wrap {
       position: relative;
-      padding: 68px 0 84px;
+      padding: 72px 0 76px;
       overflow: hidden;
       contain: layout style;
     }
-    .horizon-arc {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      width: 150%; max-width: 1800px; height: 220px; pointer-events: none;
-    }
-    .horizon-arc.bottom {
-      bottom: -155px;
-      border-radius: 50% 50% 0 0;
-      border-top: 1.5px solid rgba(92, 242, 208, 0.36);
-      background: radial-gradient(ellipse at 50% 0%, rgba(25, 195, 166, 0.20), transparent 68%);
-      box-shadow: 0 -10px 32px rgba(25, 195, 166, 0.12);
-    }
-    .horizon-arc.top {
-      top: -155px;
-      border-radius: 0 0 50% 50%;
-      border-bottom: 1.5px solid rgba(92, 242, 208, 0.34);
-      background: radial-gradient(ellipse at 50% 100%, rgba(25, 195, 166, 0.16), transparent 68%);
-      box-shadow: 0 10px 32px rgba(25, 195, 166, 0.10);
-    }
     .hero-center {
-      position: relative; z-index: 2;
-      max-width: 780px; margin: 0 auto;
+      max-width: 820px; margin: 0 auto;
       text-align: center;
       display: flex; flex-direction: column; align-items: center;
     }
-    .avatar-ring {
-      width: 116px; height: 116px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--mint), var(--teal), rgba(92, 242, 208, 0.25));
-      box-shadow: 0 0 34px rgba(25, 195, 166, 0.32), 0 14px 32px rgba(0, 0, 0, 0.45);
-      margin-bottom: 22px;
+    .avatar-squircle {
+      width: 104px; height: 104px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.34), rgba(129,140,248,0.60), rgba(255,255,255,0.10));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 38px rgba(99, 102, 241, 0.22);
+      margin-bottom: 24px;
     }
-    .avatar-ring img {
+    .avatar-squircle img {
       width: 100%; height: 100%;
-      border-radius: 50%; display: block; object-fit: cover;
+      border-radius: 23px; display: block; object-fit: cover;
       background: var(--bg-0);
     }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      background: rgba(25, 195, 166, 0.12); border: 1px solid rgba(92, 242, 208, 0.28); color: var(--mint);
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.34);
+      color: #C7D2FE;
       margin-bottom: 18px;
     }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     h1 {
-      font-size: clamp(2rem, 4.4vw, 3.25rem);
-      line-height: 1.18; font-weight: 800;
-      margin-bottom: 16px;
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      line-height: 1.15; font-weight: 800; letter-spacing: -0.025em;
+      margin-bottom: 18px;
     }
+    html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.24; }
     h1 span {
-      background: linear-gradient(120deg, var(--teal), var(--mint));
+      background: linear-gradient(115deg, #FFFFFF 10%, #C7D2FE 55%, #818CF8 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .subtitle {
       color: var(--muted); font-size: 1.07rem;
-      margin-bottom: 30px; max-width: 620px;
+      margin-bottom: 30px; max-width: 630px;
     }
     .cta-row {
       display: flex; gap: 12px; flex-wrap: wrap;
       align-items: center; justify-content: center;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--teal), #129E86);
-      color: #041311; font-weight: 800; padding: 13px 24px; border-radius: 14px;
+      background: #FAFAFA;
+      color: #09090B; font-weight: 800; padding: 13px 24px; border-radius: 13px;
       display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(25, 195, 166, 0.24);
-      transition: transform 0.16s, filter 0.2s;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.10);
+      transition: transform 0.16s, background 0.2s;
       font-size: 0.94rem;
     }
-    .btn-primary:hover { text-decoration: none; filter: brightness(1.07); transform: translateY(-2px); }
+    .btn-primary:hover { text-decoration: none; background: #E4E4E7; transform: translateY(-2px); }
     .btn-secondary {
-      border: 1px solid rgba(92, 242, 208, 0.26); background: rgba(11, 31, 29, 0.85); color: var(--text);
-      padding: 13px 22px; border-radius: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      padding: 13px 22px; border-radius: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
       transition: border-color 0.2s, background 0.2s, transform 0.16s;
       font-size: 0.94rem;
     }
-    .btn-secondary:hover { text-decoration: none; border-color: rgba(92, 242, 208, 0.52); background: rgba(25, 195, 166, 0.12); transform: translateY(-2px); }
-    @media (max-width: 720px) {
-      .hero-wrap { padding: 44px 0 64px; }
-      .avatar-ring { width: 100px; height: 100px; }
+    .btn-secondary:hover { text-decoration: none; border-color: rgba(129, 140, 248, 0.55); background: var(--surface-2); transform: translateY(-2px); }
+
+    /* 3-Pillar Studio Highlights Bar */
+    .studio-pillars {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      width: 100%; max-width: 680px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .pillar {
+      background: rgba(18, 18, 24, 0.92);
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .pillar-val { font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .pillar-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    @media (max-width: 640px) {
+      .hero-wrap { padding: 44px 0 56px; }
+      .avatar-squircle { width: 92px; height: 92px; border-radius: 22px; }
+      .avatar-squircle img { border-radius: 19px; }
+      .studio-pillars { grid-template-columns: 1fr; }
     }
 
     /* Sections Shared */
     section { padding: 66px 0; position: relative; contain: layout style; scroll-margin-top: 96px; }
     .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    html[dir="rtl"] .sec-eyebrow { letter-spacing: 0; text-transform: none; font-size: 0.84rem; }
     .sec-title { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 800; margin-bottom: 10px; line-height: 1.24; }
     .sec-sub { color: var(--muted); font-size: 1rem; }
 
-    /* Capabilities Grid (zero backdrop-filter lag) */
+    /* Bento Capabilities Grid */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       border-radius: var(--radius); padding: 26px;
-      transition: border-color 0.25s, transform 0.25s;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
     }
-    .feat-card:hover { border-color: rgba(92, 242, 208, 0.38); transform: translateY(-3px); }
+    .feat-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+      transform: translateY(-3px);
+    }
     .feat-icon {
       width: 44px; height: 44px; border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(25, 195, 166, 0.14); border: 1px solid rgba(92, 242, 208, 0.26);
-      color: var(--mint); margin-bottom: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      color: #C7D2FE; margin-bottom: 16px;
     }
     .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text); font-weight: 700; }
     .card p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Skills Chips */
-    .skills-panel {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 32px 26px;
-      text-align: center;
+    /* Structured 3-Category Skills Bento Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
-    .stack-pills {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: center; margin-top: 22px;
+    @media (max-width: 880px) {
+      .skills-grid { grid-template-columns: 1fr; }
     }
+    .skill-cat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .skill-cat-head {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.98rem; font-weight: 800; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .cat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 8px 15px; border-radius: 999px;
-      font-size: 0.86rem; font-weight: 600; color: var(--text);
-      background: rgba(25, 195, 166, 0.10);
-      border: 1px solid rgba(92, 242, 208, 0.24);
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center;
+      padding: 6px 12px; border-radius: 10px;
+      font-size: 0.83rem; font-weight: 600; color: #E4E4E7;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: border-color 0.2s, background 0.2s;
     }
     .pill:hover {
-      border-color: rgba(92, 242, 208, 0.5);
-      background: rgba(25, 195, 166, 0.18);
-      transform: translateY(-1px);
+      border-color: rgba(129, 140, 248, 0.45);
+      background: var(--accent-soft);
     }
-    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
 
-    /* Projects Grid */
+    /* Multi-Brand Projects Gallery */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,17 +364,22 @@
       .projects-grid { grid-template-columns: 1fr; }
     }
     .project-card {
-      background: var(--card); border: 1px solid rgba(92, 242, 208, 0.22);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       border-radius: var(--radius); overflow: hidden;
       display: flex; flex-direction: column;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
       transition: border-color 0.25s, transform 0.25s;
     }
-    .project-card:hover { border-color: rgba(92, 242, 208, 0.44); transform: translateY(-3px); }
+    /* Budget Buddy uses its own emerald product identity inside the neutral studio card */
+    .project-card--emerald:hover {
+      border-color: rgba(25, 195, 166, 0.55);
+      transform: translateY(-3px);
+    }
     .project-thumb {
       width: 100%; aspect-ratio: 16 / 8;
       background: #061311; overflow: hidden;
-      border-bottom: 1px solid rgba(92, 242, 208, 0.14);
+      border-bottom: 1px solid var(--border);
     }
     .project-thumb img {
       width: 100%; height: 100%;
@@ -341,17 +394,27 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 11px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700;
-      background: rgba(25, 195, 166, 0.14);
-      border: 1px solid rgba(92, 242, 208, 0.28);
-      color: var(--mint); margin-bottom: 12px;
+      margin-bottom: 12px;
     }
-    .project-body h3 { font-size: 1.32rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .status-pill--emerald {
+      background: rgba(25, 195, 166, 0.14);
+      border: 1px solid rgba(25, 195, 166, 0.34);
+      color: #5CF2D0;
+    }
+    .status-pill--emerald .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5CF2D0; }
+    .status-pill--indigo {
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.34);
+      color: #C7D2FE;
+    }
+    .status-pill--indigo .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .project-body h3 { font-size: 1.34rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
     .project-body p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
     .mini-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
     .mini-tag {
-      font-size: 0.76rem; font-weight: 600; color: var(--muted);
+      font-size: 0.76rem; font-weight: 600; color: #D4D4D8;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(92, 242, 208, 0.14);
+      border: 1px solid var(--border);
       padding: 4px 10px; border-radius: 8px;
     }
     .project-actions {
@@ -360,13 +423,13 @@
     }
     .project-actions .btn-primary,
     .project-actions .btn-secondary {
-      padding: 11px 18px; font-size: 0.88rem; border-radius: 12px;
+      padding: 11px 18px; font-size: 0.88rem; border-radius: 11px;
     }
 
-    /* Roadmap Card */
+    /* Roadmap Card (Studio Next Releases) */
     .roadmap-card {
-      background: rgba(9, 25, 22, 0.65);
-      border: 1.5px dashed rgba(92, 242, 208, 0.28);
+      background: rgba(18, 18, 24, 0.65);
+      border: 1.5px dashed rgba(255, 255, 255, 0.18);
       border-radius: var(--radius);
       padding: 32px 26px;
       display: flex; flex-direction: column;
@@ -375,43 +438,43 @@
       transition: border-color 0.25s, background 0.25s;
     }
     .roadmap-card:hover {
-      border-color: rgba(92, 242, 208, 0.48);
-      background: rgba(11, 29, 26, 0.82);
+      border-color: rgba(129, 140, 248, 0.48);
+      background: var(--surface);
     }
     .roadmap-icon {
       width: 54px; height: 54px; border-radius: 16px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(25, 195, 166, 0.12);
-      border: 1px solid rgba(92, 242, 208, 0.26);
-      color: var(--mint);
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.30);
+      color: #C7D2FE;
     }
     .roadmap-card h3 { font-size: 1.24rem; font-weight: 800; color: var(--text); }
-    .roadmap-card p { color: var(--muted); font-size: 0.94rem; max-width: 380px; }
+    .roadmap-card p { color: var(--muted); font-size: 0.94rem; max-width: 390px; }
 
-    /* Contact Finale */
+    /* Contact Bento Finale */
     .contact-wrap {
-      position: relative;
-      padding: 82px 0 74px;
-      overflow: hidden;
+      padding: 72px 0 84px;
       contain: layout style;
     }
     .contact-box {
-      position: relative; z-index: 2;
-      max-width: 680px; margin: 0 auto;
+      max-width: 720px; margin: 0 auto;
       text-align: center;
-      background: var(--card);
-      border: 1px solid rgba(92, 242, 208, 0.22);
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 0%, rgba(99, 102, 241, 0.13), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       border-radius: 26px;
-      padding: 40px 28px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      padding: 44px 28px;
     }
-    .contact-box .sec-sub { margin-bottom: 26px; }
+    .contact-box .sec-sub { margin-bottom: 28px; }
 
-    /* Footer */
+    /* Minimal Footer */
     footer {
-      border-top: 1px solid rgba(92, 242, 208, 0.12);
+      border-top: 1px solid var(--border);
       padding: 28px 0 36px;
       color: var(--muted); font-size: 0.88rem;
+      position: relative; z-index: 1;
     }
     .footer-inner {
       display: flex; align-items: center; justify-content: space-between;
@@ -419,7 +482,7 @@
     }
     .footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .footer-links a { color: var(--muted); font-weight: 600; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--mint); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -461,46 +524,63 @@
       <a href="#projects"><span data-lang="en">Projects</span><span data-lang="ar">المشاريع</span></a>
       <a href="#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل</span></a>
       <a class="drawer-cta" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer">
-        <span>GitHub · @n9te-dev</span>
+        <span>GitHub &middot; @n9te-dev</span>
       </a>
     </div>
   </header>
 
   <main>
     <section class="hero-wrap">
-      <div class="horizon-arc bottom" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-center reveal is-in" data-reveal>
-          <div class="avatar-ring">
-            <img src="assets/n9te_avatar.webp" alt="N9TE · N9 Studio Avatar" width="116" height="116" decoding="async" />
+          <div class="avatar-squircle">
+            <img src="assets/n9te_avatar.webp" alt="N9 Studio Monogram" width="104" height="104" decoding="async" />
           </div>
 
           <div class="badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span data-lang="en">N9 Studio &middot; Egypt</span>
-            <span data-lang="ar">N9 Studio &middot; مصر</span>
+            <span data-lang="en">Independent Mobile Studio &middot; Egypt</span>
+            <span data-lang="ar">استوديو مستقل لتطوير التطبيقات &middot; مصر</span>
           </div>
 
-          <h1 data-lang="en">Hi, I'm <span>N9TE</span> — Building Fast, Privacy-First Apps</h1>
-          <h1 data-lang="ar">أهلاً، أنا <span>N9TE</span> — أبني تطبيقات ذكية وسريعة</h1>
+          <h1 data-lang="en">N9TE — Crafting Fast, <span>Offline-First</span> Software.</h1>
+          <h1 data-lang="ar">N9TE — نصنع تطبيقات <span>سريعة وذكية</span> تحترم خصوصيتك.</h1>
 
           <p class="subtitle" data-lang="en">
-            Mobile &amp; Cross-Platform App Developer and Founder of <strong>N9 Studio</strong>. Focused on clean Flutter architecture, offline-first SQLite databases, secure Firebase sync, and effortless bilingual UX.
+            Mobile &amp; Cross-Platform Developer and Founder of <strong>N9 Studio</strong>. Building resilient apps with Flutter, local SQLite databases, secure cloud sync, and crisp bilingual UX.
           </p>
           <p class="subtitle" data-lang="ar">
-            مطور تطبيقات موبايل ومتعددة المنصات ومؤسس <strong>N9 Studio</strong>. أركز على بناء تطبيقات سريعة بـ Flutter تعمل أوفلاين أولاً مع مزامنة سحابية آمنة وتجربة مستخدم نظيفة بالعربية والإنجليزية.
+            مطور تطبيقات موبايل ومتعددة المنصات ومؤسس <strong>N9 Studio</strong>. أركز على هندسة تطبيقات عملية بـ Flutter، بقاعدة بيانات محلية، ومزامنة سحابية آمنة، وتجربة استخدام احترافية.
           </p>
 
           <div class="cta-row">
             <a href="#projects" class="btn-primary">
-              <span data-lang="en">Explore Projects</span>
+              <span data-lang="en">View Projects</span>
               <span data-lang="ar">استكشف المشاريع</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
             </a>
             <a href="#contact" class="btn-secondary">
-              <span data-lang="en">Get in Touch</span>
-              <span data-lang="ar">تواصل معي</span>
+              <span data-lang="en">Contact Studio</span>
+              <span data-lang="ar">تواصل مع الاستوديو</span>
             </a>
+          </div>
+
+          <div class="studio-pillars" aria-label="Studio Pillars">
+            <div class="pillar">
+              <div class="pillar-val">Flutter &amp; Dart</div>
+              <div class="pillar-lbl" data-lang="en">Feature-First Architecture</div>
+              <div class="pillar-lbl" data-lang="ar">معمارية نظيفة ومنظمة</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-val">Offline-First</div>
+              <div class="pillar-lbl" data-lang="en">Drift SQLite + Cloud Sync</div>
+              <div class="pillar-lbl" data-lang="ar">تخزين محلي + مزامنة سحابية</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-val">Android &amp; iOS</div>
+              <div class="pillar-lbl" data-lang="en">Native RTL &amp; LTR Polish</div>
+              <div class="pillar-lbl" data-lang="ar">دعم احترافي للعربي والإنجليزي</div>
+            </div>
           </div>
         </div>
       </div>
@@ -509,13 +589,15 @@
     <section id="about">
       <div class="container">
         <div class="sec-head reveal" data-reveal>
+          <span class="sec-eyebrow" data-lang="en">STUDIO CAPABILITIES</span>
+          <span class="sec-eyebrow" data-lang="ar">تخصص الاستوديو</span>
           <h2 class="sec-title" data-lang="en">What I Build</h2>
-          <h2 class="sec-title" data-lang="ar">تخصصي في بناء المنتجات</h2>
+          <h2 class="sec-title" data-lang="ar">منهجية العمل وبناء المنتجات</h2>
           <p class="sec-sub" data-lang="en">
-            Engineering reliable mobile products from clean local storage to cloud sync and store-ready polish.
+            Every product ships with its own tailored visual identity, backed by solid mobile architecture.
           </p>
           <p class="sec-sub" data-lang="ar">
-            بناء تطبيقات موبايل موثوقة بداية من قواعد البيانات المحلية وحتى المزامنة السحابية وتجربة المتاجر الرسمية.
+            كل منتج يخرج بهوية بصرية مخصصة لطبيعته، ومدعوم ببنية برمجية سريعة ومستقرة.
           </p>
         </div>
 
@@ -524,13 +606,13 @@
             <div class="feat-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
-            <h3 data-lang="en">Cross-Platform Mobile</h3>
+            <h3 data-lang="en">Cross-Platform Engineering</h3>
             <h3 data-lang="ar">تطبيقات Android &amp; iOS</h3>
             <p data-lang="en">
-              Production Flutter &amp; Dart apps built with modular Feature-First architecture, Riverpod state management, GoRouter navigation, and responsive Material 3 interfaces.
+              Production Flutter apps structured around Feature-First modules, Riverpod reactive state, GoRouter navigation, and smooth Material 3 interfaces.
             </p>
             <p data-lang="ar">
-              تطبيقات Flutter و Dart احترافية بمعمارية Feature-First نظيفة، وإدارة حالة عبر Riverpod، وتنقل سلس مع تصميم Material 3 متجاوب.
+              تطبيقات Flutter احترافية مبنية بمعمارية Feature-First، وإدارة حالة عبر Riverpod، وتنقل منظم مع واجهات Material 3 متجاوبة.
             </p>
           </article>
 
@@ -538,13 +620,13 @@
             <div class="feat-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
-            <h3 data-lang="en">Offline-First &amp; Cloud Sync</h3>
+            <h3 data-lang="en">Local Data &amp; Cloud Sync</h3>
             <h3 data-lang="ar">أوفلاين أولاً ومزامنة آمنة</h3>
             <p data-lang="en">
-              Instant local responsiveness with Drift (SQLite) paired with bidirectional Cloud Firestore sync, Firebase Auth, and strict owner-isolated security rules.
+              Zero waiting on network calls with Drift (SQLite), paired with bidirectional Cloud Firestore sync, Firebase Auth, and owner-scoped security rules.
             </p>
             <p data-lang="ar">
-              استجابة فورية بدون إنترنت باستخدام Drift (SQLite) مع مزامنة سحابية ثنائية الاتجاه عبر Cloud Firestore وقواعد أمان صارمة لحماية بيانات كل مستخدم.
+              سرعة فورية بدون اتصال عبر Drift (SQLite)، مع مزامنة سحابية ثنائية الاتجاه في Cloud Firestore وقواعد أمان صارمة لحماية خصوصية كل مستخدم.
             </p>
           </article>
 
@@ -552,13 +634,13 @@
             <div class="feat-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
-            <h3 data-lang="en">Global UX &amp; Engineering Rigor</h3>
-            <h3 data-lang="ar">دقة هندسية وتجربة عالمية</h3>
+            <h3 data-lang="en">Global UX &amp; Testing Rigor</h3>
+            <h3 data-lang="ar">تجربة عالمية واختبارات دقيقة</h3>
             <p data-lang="en">
-              Full RTL/LTR multi-language localization, exact integer-unit financial arithmetic, biometric protection, and automated test suites before every release.
+              Full RTL/LTR multi-language support, exact integer-unit arithmetic, biometric locks, home widgets, and automated test suites before every release.
             </p>
             <p data-lang="ar">
-              دعم كامل للغات والاتجاهين RTL/LTR، وحسابات مالية دقيقة بدون أخطاء تقريب، وقفل بيومتري، واختبارات آلية شاملة قبل كل إصدار.
+              دعم كامل للعربية والإنجليزية (RTL/LTR)، وحسابات دقيقة، وقفل بيومتري، وويدجت للشاشة الرئيسية، ومجموعات اختبارات آلية قبل أي إطلاق.
             </p>
           </article>
         </div>
@@ -567,29 +649,66 @@
 
     <section id="skills">
       <div class="container">
-        <div class="skills-panel reveal" data-reveal>
-          <h2 class="sec-title" data-lang="en">Core Tech Stack</h2>
+        <div class="sec-head reveal" data-reveal>
+          <span class="sec-eyebrow" data-lang="en">ENGINEERING STACK</span>
+          <span class="sec-eyebrow" data-lang="ar">البنية التقنية</span>
+          <h2 class="sec-title" data-lang="en">Core Technologies</h2>
           <h2 class="sec-title" data-lang="ar">التقنيات والأدوات الأساسية</h2>
           <p class="sec-sub" data-lang="en">
-            The technologies powering N9 Studio applications and web showcases.
+            The practical stack behind N9 Studio mobile apps and web showcases.
           </p>
           <p class="sec-sub" data-lang="ar">
-            الأدوات والتقنيات اللي بعتمد عليها في بناء تطبيقات ومشاريع N9 Studio.
+            الأدوات والتقنيات اللي بعتمد عليها في تطوير وإطلاق منتجات N9 Studio.
           </p>
+        </div>
 
-          <div class="stack-pills">
-            <span class="pill"><span class="pill-dot"></span>Flutter</span>
-            <span class="pill"><span class="pill-dot"></span>Dart</span>
-            <span class="pill"><span class="pill-dot"></span>Riverpod</span>
-            <span class="pill"><span class="pill-dot"></span>GoRouter</span>
-            <span class="pill"><span class="pill-dot"></span>Drift (SQLite)</span>
-            <span class="pill"><span class="pill-dot"></span>Firebase Auth</span>
-            <span class="pill"><span class="pill-dot"></span>Cloud Firestore</span>
-            <span class="pill"><span class="pill-dot"></span>Security Rules</span>
-            <span class="pill"><span class="pill-dot"></span>Material 3</span>
-            <span class="pill"><span class="pill-dot"></span>RTL / LTR Localization</span>
-            <span class="pill"><span class="pill-dot"></span>Automated Testing</span>
-            <span class="pill"><span class="pill-dot"></span>Git &amp; GitHub Pages</span>
+        <div class="skills-grid">
+          <div class="skill-cat reveal" data-reveal style="--delay: 0.04s">
+            <div class="skill-cat-head">
+              <span class="cat-dot" aria-hidden="true"></span>
+              <span data-lang="en">Mobile &amp; Interface</span>
+              <span data-lang="ar">تطبيقات الموبايل والواجهات</span>
+            </div>
+            <div class="stack-pills">
+              <span class="pill">Flutter</span>
+              <span class="pill">Dart</span>
+              <span class="pill">Riverpod</span>
+              <span class="pill">GoRouter</span>
+              <span class="pill">Material 3</span>
+              <span class="pill">RTL / LTR UX</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-reveal style="--delay: 0.10s">
+            <div class="skill-cat-head">
+              <span class="cat-dot" aria-hidden="true"></span>
+              <span data-lang="en">Data, Sync &amp; Security</span>
+              <span data-lang="ar">البيانات والمزامنة والأمان</span>
+            </div>
+            <div class="stack-pills">
+              <span class="pill">Drift (SQLite)</span>
+              <span class="pill">Firebase Auth</span>
+              <span class="pill">Cloud Firestore</span>
+              <span class="pill">Security Rules</span>
+              <span class="pill">Local Auth</span>
+              <span class="pill">Bidirectional Sync</span>
+            </div>
+          </div>
+
+          <div class="skill-cat reveal" data-reveal style="--delay: 0.16s">
+            <div class="skill-cat-head">
+              <span class="cat-dot" aria-hidden="true"></span>
+              <span data-lang="en">Quality &amp; Delivery</span>
+              <span data-lang="ar">الجودة والنشر</span>
+            </div>
+            <div class="stack-pills">
+              <span class="pill">Automated Tests</span>
+              <span class="pill">Home Widgets</span>
+              <span class="pill">Git</span>
+              <span class="pill">GitHub Pages</span>
+              <span class="pill">Android Release</span>
+              <span class="pill">Play Store Readiness</span>
+            </div>
           </div>
         </div>
       </div>
@@ -598,24 +717,26 @@
     <section id="projects">
       <div class="container">
         <div class="sec-head reveal" data-reveal>
+          <span class="sec-eyebrow" data-lang="en">PRODUCT GALLERY</span>
+          <span class="sec-eyebrow" data-lang="ar">معرض المنتجات</span>
           <h2 class="sec-title" data-lang="en">Featured Projects</h2>
           <h2 class="sec-title" data-lang="ar">أبرز المشاريع</h2>
           <p class="sec-sub" data-lang="en">
-            Products crafted under N9 Studio — starting with Budget Buddy and expanding with upcoming releases.
+            Independent apps built under N9 Studio — each launched with its own dedicated brand identity.
           </p>
           <p class="sec-sub" data-lang="ar">
-            المنتجات اللي تم تطويرها تحت مظلة N9 Studio — البداية مع Budget Buddy والمزيد قادم قريباً.
+            تطبيقات مستقلة تم تطويرها تحت مظلة N9 Studio — كل تطبيق بهويته الخاصة والمناسبة لطبيعته.
           </p>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card reveal" data-reveal style="--delay: 0.04s">
+          <article class="project-card project-card--emerald reveal" data-reveal style="--delay: 0.04s">
             <div class="project-thumb">
               <img src="assets/budget_buddy_card.webp" alt="Budget Buddy App Showcase" width="1024" height="500" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
-              <span class="status-pill">
-                <span class="badge-dot" aria-hidden="true"></span>
+              <span class="status-pill status-pill--emerald">
+                <span class="status-dot" aria-hidden="true"></span>
                 <span data-lang="en">v1.0.0 Beta &middot; Android &amp; iOS</span>
                 <span data-lang="ar">نسخة Beta v1.0.0 &middot; Android &amp; iOS</span>
               </span>
@@ -650,17 +771,18 @@
             <div class="roadmap-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
-            <span class="status-pill" style="align-self: center; margin-bottom: 2px;">
-              <span data-lang="en">In Development</span>
+            <span class="status-pill status-pill--indigo" style="align-self: center; margin-bottom: 2px;">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-lang="en">In Active Development</span>
               <span data-lang="ar">قيد التطوير</span>
             </span>
-            <h3 data-lang="en">More Projects Coming Soon</h3>
+            <h3 data-lang="en">Next by N9 Studio</h3>
             <h3 data-lang="ar">مشاريع جديدة قادمة قريباً</h3>
             <p data-lang="en">
-              N9 Studio is actively crafting new privacy-first mobile utilities and productivity tools. Follow my GitHub profile for upcoming releases and open showcases.
+              Future utilities and productivity apps are on the way — each crafted with its own visual identity and the same offline-first precision.
             </p>
             <p data-lang="ar">
-              شغال حالياً في N9 Studio على تطوير أدوات وتطبيقات جديدة تركز على السرعة والخصوصية. تابع حسابي على GitHub عشان تشوف الإصدارات القادمة أول بأول.
+              تطبيقات وأدوات إنتاجية جديدة في الطريق — كل تطبيق هيطلق بهويته البصرية الخاصة وبنفس الاهتمام بالسرعة والخصوصية.
             </p>
             <a class="btn-secondary" href="https://github.com/n9te-dev" target="_blank" rel="noopener noreferrer" style="margin-top: 6px;">
               <span data-lang="en">Follow on GitHub</span>
@@ -672,9 +794,10 @@
     </section>
 
     <section id="contact" class="contact-wrap">
-      <div class="horizon-arc top" aria-hidden="true"></div>
       <div class="container">
         <div class="contact-box reveal" data-reveal>
+          <span class="sec-eyebrow" data-lang="en">GET IN TOUCH</span>
+          <span class="sec-eyebrow" data-lang="ar">تواصل</span>
           <h2 class="sec-title" data-lang="en">Let's Build Something Useful</h2>
           <h2 class="sec-title" data-lang="ar">خلينا نبني حاجة مفيدة</h2>
           <p class="sec-sub" data-lang="en">
@@ -752,7 +875,7 @@
         });
       }
 
-      /* Jitter-Proof Bidirectional Scroll Reveal (rAF scroll/resize + 60px off-screen hysteresis, zero IO bounce loop) */
+      /* Jitter-Proof Bidirectional Scroll Reveal (rAF scroll/resize + 60px off-screen hysteresis) */
       var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
       var revealRaf = false;
       function updateReveals() {
